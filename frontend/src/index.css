@@ -1,0 +1,809 @@
+/* frontend/src/index.css */
+
+/* Import Google Font - Inter */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+/* Basic Resets */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+  background: linear-gradient(135deg, #4299E1, #6B46C1); /* Blue to Indigo gradient */
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start; /* Align content to start for top nav */
+  padding: 20px;
+}
+
+/* Transitions for smooth hover effects */
+button, input, select, textarea {
+  transition: all 0.3s ease;
+}
+
+/* Animations (Keep these defined for other potential uses, but explicitly removed from modal elements) */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseFade {
+  0% { opacity: 0.7; transform: scale(0.98); }
+  50% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0.7; transform: scale(0.98); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes shake {
+  10%, 90% { transform: translate3d(-1px, 0, 0); }
+  20%, 80% { transform: translate3d(2px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+  40%, 60% { transform: translate3d(4px, 0, 0); }
+}
+
+.animate-fade-in { animation: fadeIn 0.8s ease-out forwards; }
+.animate-pulse-fade { animation: pulseFade 2s infinite alternate ease-in-out; }
+.animate-spin { animation: spin 1s linear infinite; }
+.animate-shake { animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both; }
+
+/* General Card/Container Styles */
+.card-container {
+  background-color: #fff;
+  padding: 40px;
+  border-radius: 24px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(220, 230, 250, 0.5);
+  width: 100%;
+  max-width: 800px;
+  /* animation: fadeIn 0.8s ease-out; -- Ensure this remains commented out */
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+
+.card-container:hover {
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+  transform: translateY(-5px) scale(1.01);
+  transition: all 0.3s ease;
+}
+
+/* Navigation Bar */
+.navbar {
+  background-color: #fff;
+  padding: 16px 24px;
+  border-radius: 16px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 900px;
+  flex-wrap: wrap;
+}
+
+.nav-button {
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1.1em;
+  cursor: pointer;
+  border: none;
+  background-color: #E0E7FF;
+  color: #4A5568;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.nav-button:hover {
+  background-color: #CBD5E0;
+  color: #2D3748;
+}
+
+.nav-button.active {
+  background-color: #4299E1;
+  color: #fff;
+  box-shadow: 0 5px 10px rgba(66, 153, 225, 0.3);
+}
+
+/* Form Styles */
+.form-group {
+  margin-bottom: 20px;
+  width: 100%;
+  text-align: left;
+}
+
+.form-label {
+  display: block;
+  color: #4A5568;
+  font-weight: 700;
+  margin-bottom: 8px;
+  font-size: 0.95em;
+}
+
+.form-input, .form-select, .form-textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #CBD5E0;
+  border-radius: 8px;
+  font-size: 1em;
+  color: #2D3748;
+}
+
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  outline: none;
+  border-color: #4299E1;
+  box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.3);
+}
+
+.form-button {
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 1.1em;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.form-button.primary {
+  background: linear-gradient(45deg, #6B46C1, #805AD5);
+  color: #fff;
+  box-shadow: 0 5px 15px rgba(107, 70, 193, 0.3);
+}
+
+.form-button.primary:hover {
+  background: linear-gradient(45deg, #553C9A, #6B46C1);
+  box-shadow: 0 8px 20px rgba(107, 70, 193, 0.4);
+}
+
+.form-button.secondary {
+  background-color: #E2E8F0;
+  color: #4A5568;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+.form-button.secondary:hover {
+  background-color: #CBD5E0;
+  color: #2D3748;
+}
+
+.form-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Spinner for loading state in buttons */
+.button-spinner {
+  border: 2px solid #f3f3f3;
+  border-top: 2px solid #3498db;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  animation: spin 1s linear infinite;
+}
+
+/* Amenity tags */
+.amenity-tag {
+  display: inline-flex;
+  align-items: center;
+  background-color: #BFDBFE;
+  color: #2B6CB0;
+  font-size: 0.85em;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 16px;
+  margin-right: 8px;
+  margin-bottom: 8px;
+}
+
+.amenity-tag-remove-btn {
+  margin-left: 6px;
+  color: #2B6CB0;
+  font-weight: bold;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0 2px;
+}
+
+/* Table Styles */
+.data-table-container {
+  overflow-x: auto;
+  border-radius: 12px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  margin-top: 20px;
+  width: 100%;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table th, .data-table td {
+  padding: 12px 18px;
+  text-align: left;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.data-table thead {
+  background-color: #F8F8F8;
+}
+
+.data-table th {
+  font-size: 0.85em;
+  color: #718096;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.data-table tbody tr:hover {
+  background-color: #F0F4F8;
+}
+
+.status-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 16px;
+  font-size: 0.8em;
+  font-weight: 600;
+}
+
+.status-tag.available { background-color: #C6F6D5; color: #2F855A; }
+.status-tag.occupied { background-color: #FED7D7; color: #C53030; }
+.status-tag.allocated { background-color: #BFDBFE; color: #2B6CB0; }
+.status-tag.unallocated { background-color: #FEEBC8; color: #B7791F; }
+
+/* Action buttons in tables */
+.action-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.action-button.edit { color: #5A67D8; }
+.action-button.delete { color: #E53E3E; }
+
+.action-button.edit:hover { background-color: #EBF8FF; }
+.action-button.delete:hover { background-color: #FFF5F5; }
+.action-button.view-details-link {
+  color: #4299E1;
+  text-decoration: underline;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+.action-button.view-details-link:hover {
+  color: #2B6CB0;
+}
+
+
+/* Error/Info message boxes */
+.message-box {
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-weight: 500;
+  width: 100%;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.message-box.error { background-color: #FED7D7; border: 1px solid #FC8181; color: #C53030; }
+.message-box.success { background-color: #C6F6D5; border: 1px solid #68D391; color: #2F855A; }
+.message-box.info { background-color: #BEE3F8; border: 1px solid #63B3ED; color: #2C5282; }
+
+/* Dashboard Specifics */
+.dashboard-main-title {
+  font-size: 2.5em;
+  font-weight: 800;
+  color: #2D3748;
+  margin-bottom: 35px;
+  text-align: center;
+}
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+    width: 100%;
+}
+
+.dashboard-card {
+    background-color: #F7FAFC;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-bottom: 4px solid;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.dashboard-card-title {
+    font-size: 0.9em;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.dashboard-card-value {
+    font-size: 2.5em;
+    font-weight: 800;
+    color: #2D3748;
+}
+
+/* Specific dashboard card colors */
+.dashboard-card.rooms { border-color: #4299E1; }
+.dashboard-card.capacity { border-color: #6B46C1; }
+.dashboard-card.occupancy { border-color: #ECC94B; }
+.dashboard-card.available { border-color: #48BB78; }
+.dashboard-card.allocated { border-color: #63B3ED; }
+.dashboard-card.gender { border-color: #ED64A6; }
+.dashboard-card.mixed { border-color: #A0AEC0; }
+
+.dashboard-icon {
+    width: 40px;
+    height: 40px;
+    color: #6B7280;
+    margin-bottom: 12px;
+}
+
+.dashboard-sub-values {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    margin-top: 15px;
+    font-size: 1em;
+    font-weight: 500;
+}
+
+.dashboard-sub-values div {
+    text-align: center;
+}
+
+.dashboard-sub-values .count {
+    font-weight: 700;
+    font-size: 1.1em;
+}
+
+/* List header (for RoomList and StudentList) */
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  width: 100%;
+  max-width: 750px;
+  flex-wrap: wrap; /* Allow wrapping on small screens */
+  gap: 15px; /* Space between title/button */
+}
+.list-title {
+  font-size: 2.2em;
+  font-weight: 800;
+  color: #2D3748;
+  flex-grow: 1; /* Allow title to take available space */
+  text-align: left; /* Keep title left-aligned */
+}
+/* Ensure button doesn't wrap unnecessarily */
+.list-header .form-button {
+  flex-shrink: 0;
+  margin-left: auto; /* Push button to the right on larger screens */
+}
+
+.button-icon {
+  width: 20px;
+  height: 20px;
+}
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px 0;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.loading-container p {
+  color: #4299E1;
+  font-size: 1.1em;
+  font-weight: 500;
+}
+.no-data-message {
+  text-align: center;
+  color: #718096;
+  font-size: 1.1em;
+  padding: 50px 0;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.text-center {
+  text-align: center;
+}
+
+/* Filters Container - REFINED FLEXBOX FOR CONSISTENCY */
+.filters-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px; /* Consistent gap between items */
+  margin-bottom: 25px;
+  justify-content: flex-start; /* Align items to the start */
+  width: 100%;
+  max-width: 750px; /* Consistent max width for content */
+}
+
+/* Give filter inputs/selects a base width and allow them to grow */
+.filter-input, .filter-select {
+  flex-grow: 1; /* Allows them to grow and fill available space */
+  flex-shrink: 1; /* Allows them to shrink if necessary */
+  flex-basis: calc(33.33% - 10px); /* Approximately 3 items per row on wider screens, accounting for gap */
+  min-width: 150px; /* Minimum width before wrapping */
+  padding: 10px 12px;
+  border: 1px solid #CBD5E0;
+  border-radius: 8px;
+  font-size: 0.95em;
+  color: #2D3748;
+}
+
+/* Clear filters button should not grow/shrink like inputs, keep its size */
+.clear-filters-button {
+  flex-grow: 0;
+  flex-shrink: 0;
+  padding: 10px 18px;
+  font-size: 0.95em;
+  white-space: nowrap; /* Prevent button text from wrapping */
+}
+
+
+/* Form Specific Styles */
+.form-title {
+  font-size: 2.2em;
+  font-weight: 800;
+  color: #2D3748;
+  margin-bottom: 30px;
+  text-align: center;
+}
+.form-layout {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.required-star {
+  color: #E53E3E;
+}
+.amenity-input-group {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.amenity-add-button {
+  padding: 8px 15px;
+  font-size: 0.9em;
+  border-radius: 6px;
+}
+.amenity-tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.form-buttons-group {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+/* Detail View Specific Styles */
+.detail-title {
+    font-size: 2.2em;
+    font-weight: 800;
+    color: #2D3748;
+    margin-bottom: 30px;
+    text-align: center;
+}
+.detail-card {
+    background-color: #F7FAFC;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 600px;
+    text-align: left;
+    color: #333;
+}
+.detail-card p {
+    font-size: 1.1em;
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+.detail-card strong {
+    color: #4A5568;
+}
+.detail-subtitle {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: #4299E1;
+    margin-top: 30px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #E0E7FF;
+}
+.allocated-students-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    background-color: #fff;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+.allocated-students-list li {
+    padding: 12px 15px;
+    border-bottom: 1px solid #E2E8F0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1em;
+    color: #555;
+}
+.allocated-students-list li:last-child {
+    border-bottom: none;
+}
+.allocated-students-list li:hover {
+    background-color: #F0F4F8;
+}
+.view-student-details-button {
+    font-size: 0.9em;
+    padding: 5px 10px;
+    border-radius: 5px;
+    text-decoration: underline;
+}
+.detail-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 30px;
+    border-top: 1px solid #E2E8F0;
+    padding-top: 20px;
+}
+.full-span-card {
+    grid-column: 1 / -1;
+}
+
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 768px) {
+  .card-container {
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  .navbar {
+    padding: 10px 15px;
+    gap: 10px;
+    border-radius: 12px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .nav-button {
+    font-size: 0.95em;
+    padding: 10px 15px;
+  }
+
+  /* List & Filter Responsive */
+  .list-header {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+  .list-title {
+    font-size: 1.8em;
+  }
+  .data-table th, .data-table td {
+    padding: 8px 10px;
+    font-size: 0.85em;
+  }
+  .filters-container {
+    flex-direction: column; /* Stack filters vertically */
+    align-items: stretch;
+    /* No change from flex to grid on small screens; keeps it flexible */
+  }
+  .filter-input, .filter-select, .clear-filters-button {
+    width: 100%; /* Full width when stacked */
+    flex-basis: auto; /* Revert flex-basis on small screens */
+  }
+
+  /* Form Responsive */
+  .form-title {
+    font-size: 1.8em;
+  }
+  .form-layout {
+    padding: 0 10px;
+  }
+  .amenity-input-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .amenity-add-button {
+    width: 100%;
+  }
+  .form-buttons-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .form-button {
+    width: 100%;
+  }
+
+  /* Detail View Responsive */
+  .detail-title {
+      font-size: 1.8em;
+  }
+  .detail-card {
+      padding: 20px;
+      border-radius: 12px;
+  }
+  .detail-subtitle {
+      font-size: 1.5em;
+  }
+  .detail-card p {
+      font-size: 0.95em;
+  }
+  .detail-actions {
+      flex-direction: column;
+      align-items: stretch;
+  }
+  .form-button {
+      width: 100%;
+  }
+
+  /* Dashboard specific responsive adjustments */
+    .dashboard-main-title {
+        font-size: 2em;
+        margin-bottom: 25px;
+    }
+    .dashboard-card-value {
+        font-size: 2em;
+    }
+    .dashboard-sub-values {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    .dashboard-sub-values div {
+        flex: 1 1 auto;
+        min-width: 100px;
+    }
+    .full-span-card {
+        padding: 20px;
+    }
+}
+
+/* Modal Specific Styles for UserManagement.jsx - NO ANIMATIONS + will-change */
+.modal-overlay {
+position: fixed;
+ top: 0;
+ left: 0;
+ right: 0;
+ bottom: 0;
+ background-color: rgba(0, 0, 0, 0.6);
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ z-index: 1000;
+ /* Ensure no animation property is here: */ /* animation: fadeIn 0.3s ease-out; */
+will-change: transform, opacity; /* Add this hint */
+    /* NEW: Explicitly disable any potential unwanted animations/transitions */
+      animation: none !important;
+    transition: none !important;
+    transform: none !important;
+}
+
+.modal-content {
+ background-color: #fff;
+ padding: 30px;
+ border-radius: 16px;
+ box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+ width: 90%;
+ max-width: 500px;
+ /* Ensure no animation property is here: */
+ /* animation: fadeIn 0.4s ease-out; */
+ transform: translateY(0); /* Necessary for initial state of potential animations */
+ display: flex;
+ flex-direction: column;
+ gap: 15px;
+ will-change: transform, opacity; /* Add this hint */
+    /* NEW: Explicitly disable any potential unwanted animations/transitions */
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+}
+.modal-title {
+  font-size: 1.8em;
+  font-weight: 700;
+  color: #2D3748;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+  border-top: 1px solid #E2E8F0;
+  padding-top: 15px;
+}
+
+/* Responsive adjustments for modal on smaller screens */
+@media (max-width: 768px) {
+  .modal-content {
+    padding: 20px;
+    border-radius: 12px;
+  }
+  .modal-title {
+    font-size: 1.5em;
+  }
+  .modal-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .modal-actions .form-button {
+    width: 100%;
+  }
+}
